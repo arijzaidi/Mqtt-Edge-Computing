@@ -47,7 +47,7 @@ try:
     while True:
         if TempData:
             moving_avg = round(sum(TempData) / len(TempData), 2)  # Moving average
-            data_to_send = {"TemperatureData": moving_avg}
+            data_to_send = {"TemptureData": moving_avg}
             payload = json.dumps(data_to_send)
             publisher.publish(PUB_TOPIC, payload)
             print(f"Published to {PUB_TOPIC}: {payload}")
