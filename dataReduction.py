@@ -3,7 +3,7 @@ import paho.mqtt.client as mqtt
 import time
 import statistics
 
-SUB_TOPIC = "Sensor/Temp2"
+SUB_TOPIC = "Sensors/Temp2"
 PUB_TOPIC = "Data/Temp"
 TempData =[]
 
@@ -13,17 +13,19 @@ def on_connect(client, userdata, flags, reason_code, properties):
 def on_message(client, userdata, msg):
     try:
         payload = msg.payload.decode()
-        print(f"Received message: {payload}")
         data = json.loads(payload)
-        TempData.append(data)
+
+        if "value" in data:
+                TempData.append(float(data["value"]))
+        else:
+            print("Unknown data format, skipping.")
     except Exception as e:
         print(f"Error processing message: {e}")
 
 # Create publisher client
 publisher = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 publisher.on_connect = on_connect
-
-publisher.connect("192.168.235.125", 1883, 60) #Arij
+publisher.connect("192.168.235.27", 1883, 60) #Arij
 
 # Create subscriber client
 subscriber = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
