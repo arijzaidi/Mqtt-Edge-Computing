@@ -62,8 +62,8 @@ def on_message(client, userdata, msg):
         payload = msg.payload.decode()
         data = json.loads(payload)
 
-        if "Tempturedata" in data:
-            value = float(data["Tempturedata"])
+        if "TemptureData" in data:
+            value = float(data["TemptureData"])
             timestamp = time.time()
             sub_values.append(value)
             sub_times.append(timestamp)

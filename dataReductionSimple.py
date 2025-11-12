@@ -42,7 +42,7 @@ try:
     while True:
         if TempData:
             avg_temp = statistics.mean(TempData)
-            data_to_send = {"Tempturedata": avg_temp}
+            data_to_send = {"TemptureData": avg_temp}
             payload = json.dumps(data_to_send)
             publisher.publish(PUB_TOPIC, payload)
             print(f"Published to {PUB_TOPIC}: {payload}")
