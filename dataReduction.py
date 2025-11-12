@@ -2,7 +2,7 @@ import json
 import paho.mqtt.client as mqtt
 import time
 import statistics
-
+# question 2.1:
 SUB_TOPIC = "Sensors/Temp2"
 PUB_TOPIC = "Data/Temp"
 TempData =[]

@@ -2,6 +2,7 @@ import json
 import paho.mqtt.client as mqtt
 import time
 from pandas import read_json
+# question 1: sans poisson 
 
 TOPIC = "Sensor/Temp1"
 
